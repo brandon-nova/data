@@ -1,0 +1,80 @@
+export const projects = [
+  {
+    name: 'AEP / IBM Consulting',
+    type: 'Utility data engineering',
+    work: [
+      'CIM XML and attribute mapping',
+      'Device-specific data structures',
+      'ETL investigation and automation',
+      'SQL validation',
+      'Python configuration generation',
+      'Debugging and documentation',
+    ],
+    chapter: 'modeling',
+  },
+  {
+    name: 'IBM Social',
+    type: 'Enterprise talent discovery',
+    work: [
+      'Stakeholder discovery',
+      'Search and filtering',
+      'Data modeling',
+      'Profile integrations',
+      'Cloud deployment',
+      'Authentication',
+      'Product iteration',
+    ],
+    chapter: 'deployment',
+  },
+  {
+    name: 'Orlando Utilities Commission',
+    type: 'Compliance data engineering',
+    work: [
+      'Python and SQL',
+      'Snowflake and Snowpipe',
+      'AWS S3 and Control-M',
+      'Data transformation and validation',
+    ],
+    chapter: 'ingestion',
+  },
+  {
+    name: 'Windmaker',
+    type: 'Personal AI application · In development',
+    work: [
+      'Foundry',
+      'Ontology Manager',
+      'AIP Chatbot Studio and Workshop',
+      'Python, APIs, retrieval, and ontology-backed Actions',
+    ],
+    chapter: 'modeling',
+  },
+  {
+    name: 'Soverflow',
+    type: 'Internal talent marketplace',
+    work: [
+      'Co-developed an MVP',
+      'Backend and data implementation',
+      'Project submission and approval workflows',
+      'Project discovery and matching',
+      'Enterprise customer discovery',
+    ],
+    chapter: 'discovery',
+  },
+  {
+    name: 'Feedbacked',
+    type: 'User testing platform',
+    work: [
+      'Co-founder',
+      'Backend workflows and verification',
+      'User feedback and product iteration',
+      'Project résumé records report 900+ verified users and 30+ verified startups; project-level outcomes.',
+    ],
+    chapter: 'consumption',
+  },
+  {
+    name: 'Compass',
+    type: 'Personal planning agent',
+    work: ['LangChain', 'Python', 'Time-blocking integration'],
+    chapter: null,
+  },
+]

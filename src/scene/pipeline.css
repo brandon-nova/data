@@ -1,0 +1,352 @@
+.data-scene {
+  --flow: 0;
+  --diagram-line: color-mix(in srgb, var(--ink) 20%, transparent);
+  --diagram-edge: color-mix(in srgb, var(--ink) 13%, transparent);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pipeline-focus {
+  position: absolute;
+  top: 26%;
+  right: 5.5%;
+  width: 48%;
+  height: 37%;
+}
+.data-scene[data-side='left'] .pipeline-focus {
+  right: auto;
+  left: 5%;
+}
+.data-diagram {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.glass-stop-top {
+  stop-color: #fff;
+  stop-opacity: 0.92;
+}
+.glass-stop-bottom {
+  stop-color: #dbe7f2;
+  stop-opacity: 0.38;
+}
+.glass-face {
+  fill: url(#data-glass);
+  stroke: var(--diagram-edge);
+  stroke-width: 1;
+}
+.glass-depth {
+  fill: #9fb7ce1a;
+  stroke: #91a9bf45;
+  stroke-width: 1;
+}
+.glass-highlight {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.9;
+}
+.table-rule {
+  fill: none;
+  stroke: var(--diagram-edge);
+  stroke-width: 1;
+}
+.diagram-label,
+.diagram-field,
+.diagram-value,
+.xml-line,
+.xml-number,
+.diagram-note,
+.diagram-subtitle,
+.cardinality,
+.conversion-factor,
+.conversion-value,
+.overview-index,
+.overview-code,
+.overview-stage-value,
+.mobile-overview-label,
+.mobile-overview-value {
+  font-family: var(--mono);
+}
+.diagram-label {
+  fill: var(--muted);
+  font-size: 18px;
+}
+.diagram-field {
+  fill: var(--muted);
+  font-size: 19px;
+}
+.diagram-checks {
+  font-size: 15px;
+}
+.diagram-value {
+  fill: var(--ink);
+  font-size: 20px;
+}
+.selected-row-fill {
+  fill: #58a6ff12;
+}
+.selected-row .diagram-field {
+  fill: var(--ink);
+}
+.accent-text {
+  fill: #347ebc;
+}
+.diagram-note {
+  fill: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.diagram-subtitle {
+  fill: var(--muted);
+  font-size: 17px;
+}
+.xml-line {
+  font-size: 23px;
+  fill: var(--muted);
+}
+.xml-number {
+  font-size: 32px;
+  fill: var(--ink);
+}
+.relationship-line {
+  fill: none;
+  stroke: var(--diagram-line);
+  stroke-width: 1.5;
+}
+.cardinality {
+  fill: var(--muted);
+  font-size: 16px;
+}
+.data-route {
+  fill: none;
+  stroke: var(--diagram-line);
+  stroke-width: 1.3;
+}
+.data-route-active {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--flow));
+  opacity: 0.75;
+}
+.arrow-head {
+  stroke: var(--muted);
+}
+.record-halo {
+  fill: #58a6ff10;
+  stroke: #58a6ff35;
+  stroke-width: 1;
+}
+.record-core {
+  fill: #58a6ff;
+}
+.conversion-value {
+  fill: var(--ink);
+  font-size: 46px;
+  letter-spacing: -2px;
+}
+.conversion-value.accent-text {
+  fill: #347ebc;
+}
+.conversion-unit {
+  font-size: 25px;
+  letter-spacing: 0;
+}
+.conversion-factor {
+  font-size: 15px;
+  fill: var(--muted);
+}
+.exception-ink {
+  fill: var(--warning);
+}
+.success-ink {
+  fill: var(--success);
+}
+.exception-plate .glass-face {
+  stroke: #b986414d;
+}
+.corrected-plate .glass-face {
+  stroke: #62c9a24d;
+}
+.corrected-route {
+  stroke: var(--success);
+  stroke-width: 1.5;
+  fill: none;
+}
+.exception-record {
+  fill: #c48a3e;
+  transition:
+    transform 0.75s cubic-bezier(0.3, 0.6, 0.2, 1),
+    fill 0.4s;
+}
+.exception-record.is-corrected {
+  fill: var(--success);
+}
+.pipeline-overview {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 53%;
+  height: 36%;
+}
+.pipeline-overview-wide,
+.pipeline-overview-mobile {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.data-scene[data-stage='consumption'] .pipeline-focus {
+  top: 23%;
+  height: 32%;
+}
+.pipeline-overview-mobile {
+  display: none;
+}
+.overview-face {
+  stroke: #91a9bf50;
+  stroke-width: 1;
+  filter: drop-shadow(5px 15px 11px #142d4610);
+}
+.overview-route {
+  stroke: #88a8c45c;
+  stroke-width: 1;
+  fill: none;
+}
+.overview-index {
+  font-size: 12px;
+  fill: #667788;
+}
+.overview-code {
+  font-size: 17px;
+  fill: #667788;
+}
+.overview-stage-name {
+  font:
+    500 17px 'Inter Tight',
+    sans-serif;
+  fill: var(--ink);
+}
+.overview-stage-value {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.overview-relations path,
+.overview-relations rect {
+  stroke: #6f8ba5;
+  stroke-width: 1;
+  fill: none;
+}
+.overview-record {
+  transform: translate(calc(65px + var(--flow) * 1305px), 203px);
+  fill: var(--blue);
+}
+[data-dark='true'] .glass-stop-top {
+  stop-color: #87b1d6;
+  stop-opacity: 0.09;
+}
+[data-dark='true'] .glass-stop-bottom {
+  stop-color: #4b6c8a;
+  stop-opacity: 0.04;
+}
+[data-dark='true'] .glass-highlight {
+  stroke: #d6eaff;
+  stroke-opacity: 0.18;
+}
+[data-dark='true'] .glass-depth {
+  fill: #6b8dab08;
+  stroke: #b9d6f315;
+}
+[data-dark='true'] .accent-text {
+  fill: #7ebaff;
+}
+[data-dark='true'] .conversion-value.accent-text {
+  fill: #7ebaff;
+}
+[data-dark='true'] .selected-row-fill {
+  fill: #58a6ff0d;
+}
+[data-dark='true'] .overview-face {
+  fill: #a4bed511;
+}
+[data-dark='true'] .overview-code,
+[data-dark='true'] .overview-index {
+  fill: var(--muted);
+}
+@media (min-width: 1700px) {
+  .pipeline-focus {
+    right: 6%;
+    width: 47%;
+  }
+}
+@media (max-width: 1100px) and (min-width: 768px) {
+  .pipeline-focus {
+    right: 3%;
+    width: 46%;
+  }
+  .data-scene[data-side='left'] .pipeline-focus {
+    left: 3%;
+  }
+}
+@media (max-width: 767px) {
+  .pipeline-focus,
+  .data-scene[data-side='left'] .pipeline-focus {
+    top: 46.5%;
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    height: 29%;
+  }
+  .data-scene[data-stage='consumption'] .pipeline-focus {
+    top: 43%;
+    height: 27%;
+  }
+  .pipeline-overview {
+    top: 52%;
+    left: 3%;
+    right: 3%;
+    height: 33%;
+  }
+  .pipeline-overview-wide {
+    display: none;
+  }
+  .pipeline-overview-mobile {
+    display: block;
+  }
+  .mobile-glass-face {
+    stroke: #91a9bf50;
+    stroke-width: 1;
+  }
+  .mobile-overview-label {
+    font-size: 20px;
+    fill: var(--muted);
+    letter-spacing: 1px;
+  }
+  .mobile-overview-value {
+    font-size: 31px;
+    fill: var(--ink);
+  }
+  .mobile-overview-value.accent-text {
+    fill: #347ebc;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-focus,
+  .pipeline-overview,
+  .exception-record {
+    transition: none;
+    transform: none;
+  }
+}
+.pipeline-overview,
+.closing-pipeline {
+  --flow: 0;
+  --diagram-line: color-mix(in srgb, var(--ink) 20%, transparent);
+  --diagram-edge: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.pipeline-definitions {
+  position: absolute;
+  pointer-events: none;
+}
